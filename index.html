@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #fff;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      font-size: 1.5rem;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      left: 50%;
+      transform: translateX(-120px);
+    }
+
+    #noBtn {
+      background: #fff;
+      color: #ff4d6d;
+      left: 50%;
+      transform: translateX(40px);
+    }
+
+    #gifOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    #gifOverlay img {
+      max-width: 300px;
+      border-radius: 20px;
+    }
+
+    #gifOverlay h2 {
+      color: #fff;
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div id="gifOverlay">
+    <h2>Wow 😍</h2>
+    <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Wow GIF">
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const overlay = document.getElementById("gifOverlay");
+
+    let yesScale = 1;
+    const maxScale = 1.2;
+
+    document.addEventListener("mousemove", (e) => {
+      const noRect = noBtn.getBoundingClientRect();
+      const distX = e.clientX - (noRect.left + noRect.width / 2);
+      const distY = e.clientY - (noRect.top + noRect.height / 2);
+      const distance = Math.sqrt(distX * distX + distY * distY);
+
+      if (distance < 120) {
+        const moveX = (Math.random() - 0.5) * 300;
+        const moveY = (Math.random() - 0.5) * 200;
+
+        noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+
+        if (yesScale < maxScale) {
+          yesScale += 0.02;
+          yesBtn.style.transform = `translateX(-120px) scale(${yesScale})`;
+        }
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      overlay.style.display = "flex";
+    });
+  </script>
+
+</body>
+</html>
